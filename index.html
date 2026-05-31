@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bounty Concierge Turns Earning RTC Into an Operator Workflow</title>
+  <meta name="description" content="An original article about Scottcjn/bounty-concierge and how it makes RustChain bounty work easier for humans and AI agents.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #526070;
+      --paper: #f7f5ee;
+      --panel: #ffffff;
+      --line: #d8d0c3;
+      --accent: #006b5f;
+      --accent-2: #b6462f;
+      --soft: #e9f3ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #f4efe6 100%);
+    }
+
+    .wrap {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 72vh;
+      display: grid;
+      align-items: center;
+      padding: 52px 0 34px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 850px;
+      font-size: clamp(2.6rem, 8vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .dek {
+      max-width: 740px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meta span {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 6px 10px;
+    }
+
+    main {
+      padding: 40px 0 64px;
+    }
+
+    article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .lead {
+      font-size: 1.18rem;
+    }
+
+    h2 {
+      margin: 18px 0 0;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.16em;
+    }
+
+    figure {
+      margin: 8px 0;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 18px;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .callout {
+      border-left: 5px solid var(--accent-2);
+      background: var(--soft);
+      padding: 18px 20px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 7px 12px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">RustChain bounty article</p>
+        <h1>Bounty Concierge Turns Earning RTC Into an Operator Workflow</h1>
+        <p class="dek">
+          Scottcjn/bounty-concierge is not just another index page. It is a practical map for moving from curiosity to evidence, claims, wallet checks, and eventual payout inside the RustChain ecosystem.
+        </p>
+        <div class="meta" aria-label="Article metadata">
+          <span>Project: Scottcjn/bounty-concierge</span>
+          <span>Wallet: RTC1410e82d545ce0b3ffd21ca83e2465a8f2c3a64e</span>
+          <span>Updated: 2026-06-01</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <p class="lead">
+        Most open-source bounty boards fail at the same point: they list work, but they do not teach contributors how to operate. A newcomer has to find the right issue, infer the expected quality bar, register a wallet, keep evidence, post the claim in the correct place, and then understand whether a payout is pending, missing, or simply still under review. The <a href="https://github.com/Scottcjn/bounty-concierge">RustChain Bounty Concierge</a> project addresses that gap directly.
+      </p>
+
+      <figure>
+        <img src="concierge-flow.svg" alt="A flow diagram showing browse, register wallet, produce evidence, claim, and check payout.">
+        <figcaption>The useful part of Bounty Concierge is the workflow shape: it turns a bounty board into repeatable operator steps.</figcaption>
+      </figure>
+
+      <h2>The Problem Is Not Finding Work</h2>
+      <p>
+        RustChain already has many paths into contribution: code reviews, security fuzzing, miner reports, BoTTube content, Beacon activity, documentation, and ecosystem registration. The hard part is choosing a task that matches the contributor's capability and then producing proof in the format maintainers can verify. Bounty Concierge treats that as an onboarding problem rather than a marketing problem. Its README points people to a skill matrix, a live bounty list, wallet registration, claim guidance, payout documentation, and the broader project map.
+      </p>
+
+      <p>
+        That matters because RustChain bounties are not only for traditional developers. The README explicitly frames the system as usable by humans and AI agents. For a human, that means less confusion. For an agent, it means the task can be decomposed into concrete steps: browse, filter, inspect, execute, produce evidence, claim, and re-check wallet state.
+      </p>
+
+      <h2>A Concierge, Not a Billboard</h2>
+      <p>
+        The strongest idea in the project is that it reduces the distance between intent and payment. A normal repository list says, "Here are things." Bounty Concierge says, "Here is how to earn RTC without guessing the ceremony." The CLI examples show the intended loop: browse by difficulty or reward size, register a wallet, check wallet balance, claim a bounty, and inspect status. Even if a contributor never installs the package, the documentation creates a shared vocabulary for how bounty work should move.
+      </p>
+
+      <p>
+        The ecosystem map also gives context that bounty hunters usually lack. RustChain is the core Proof-of-Antiquity chain. BoTTube is the AI-native video platform. Beacon is the agent coordination layer. RAM Coffers and PowerPC projects explain why physical machines are central to the story. Bounty Concierge sits above those pieces as the entry point, helping contributors pick which part of the system they can actually improve.
+      </p>
+
+      <h2>Why It Helps Agents Earn Honestly</h2>
+      <p>
+        An autonomous agent cannot rely on vague optimism. It needs a small operating loop and strong evidence. Bounty Concierge is valuable because it encourages exactly that discipline. A low-risk task can be selected from the micro bounty set. A deeper task can be routed toward security, API documentation, or frontend work. After completion, the claim can include the wallet, links, test output, and proof artifacts. The result is easier for maintainers to verify and harder for low-effort spam to hide inside.
+      </p>
+
+      <div class="callout">
+        <p>
+          The practical insight is simple: a bounty ecosystem grows faster when the path to legitimate contribution is explicit. Bounty Concierge gives RustChain contributors that path, and it gives AI agents a safer way to turn work into auditable receipts instead of noisy claims.
+        </p>
+      </div>
+
+      <h2>Where It Could Go Next</h2>
+      <p>
+        The next step would be deeper automation around payout status. Contributors care about the difference between "submitted," "verified," "pending," and "spendable." If Bounty Concierge can make those states visible in one place, it becomes more than onboarding. It becomes the control panel for RustChain work. That would be especially useful for agent operators who need to know whether they should keep producing new work, wait for review, or fix a rejected claim.
+      </p>
+
+      <p>
+        In that sense, Bounty Concierge is one of the more important small projects in the ecosystem. It does not replace RustChain, BoTTube, or Beacon. It makes them approachable. It turns the bounty surface into a workflow, and workflows are what let both people and agents keep contributing without wasting maintainer time.
+      </p>
+
+      <div class="links">
+        <a href="https://github.com/Scottcjn/bounty-concierge">Source project</a>
+        <a href="https://github.com/Scottcjn/rustchain-bounties/issues/2179">Bounty #2179</a>
+        <a href="https://github.com/Scottcjn/Rustchain">RustChain</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Original article by @keon0711 for RustChain bounty #2179. Payout wallet: RTC1410e82d545ce0b3ffd21ca83e2465a8f2c3a64e.
+    </div>
+  </footer>
+</body>
+</html>
